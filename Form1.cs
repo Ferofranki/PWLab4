@@ -26,5 +26,19 @@ namespace PWLab4
                 pictureBox1.Image = new Bitmap(ofd.FileName);
             }
         }
+
+        private void btnRotate_Click(object sender, EventArgs e)
+        {
+            if (pictureBox1.Image != null)
+            {
+                Image img = pictureBox1.Image;
+                if (radioButton90.Checked) img.RotateFlip(RotateFlipType.Rotate90FlipNone);
+                else if (radioButton180.Checked) img.RotateFlip(RotateFlipType.Rotate180FlipNone);
+                else if (radioButton270.Checked) img.RotateFlip(RotateFlipType.Rotate270FlipNone);
+
+                pictureBox1.Image = img;
+                pictureBox1.Refresh();
+            }
+        }
     }
 }
