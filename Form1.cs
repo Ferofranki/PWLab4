@@ -26,5 +26,25 @@ namespace PWLab4
                 pictureBox1.Image = new Bitmap(ofd.FileName);
             }
         }
+
+        private void btnOnlyGreen_Click(object sender, EventArgs e)
+        {
+            if (pictureBox1.Image != null)
+            {
+                Bitmap bmp = new Bitmap(pictureBox1.Image);
+                for (int y = 0; y < bmp.Height; y++)
+                {
+                    for (int x = 0; x < bmp.Width; x++)
+                    {
+                        Color p = bmp.GetPixel(x, y);
+                        if (!(p.G > p.R && p.G > p.B))
+                        {
+                            bmp.SetPixel(x, y, Color.Black);
+                        }
+                    }
+                }
+                pictureBox1.Image = bmp;
+            }
+        }
     }
 }
